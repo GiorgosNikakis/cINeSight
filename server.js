@@ -15,9 +15,9 @@ fs.mkdirSync(DATA_DIR, { recursive: true });
 
 const starter = {
   articles: [{
-    id: "welcome-to-cinesight",
-    title: "A place for looking closer",
-    subtitle: "An independent journal of cinema, criticism and curiosity.",
+    id: "welcome-to-cINeSight",
+    title: "Anything about Cinema",
+    subtitle: "From cinephiles, for cinephiles",
     author: "The cINeSight editors",
     category: "EDITOR'S NOTE",
     image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=85",
@@ -117,4 +117,4 @@ async function sendNotifications(article){
   });
 }
 app.get("*",(req,res)=>res.sendFile(path.join(__dirname,"public","index.html")));
-app.listen(PORT,()=>console.log(`cINeSight is running on http://localhost:${PORT}`));
+app.listen(PORT, "0.0.0.0", () => console.log(`cINeSight is running on port ${PORT}`));
